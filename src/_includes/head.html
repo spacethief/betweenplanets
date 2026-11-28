@@ -1,8 +1,11 @@
 <!doctype html>
 <html lang="en-US">
   <head>
+    {% assign description = description | default: caption | default: site.description %}
+
     <title>{% if page.title %}{{ page.title }} {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
     <meta charset="utf-8">
+    <meta name="description" content="{{ description | escape }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="apple-touch-icon-precomposed" sizes="57x57" href="{{ '/favicon.ico' | relative_url }}">
     <link rel="apple-touch-icon-precomposed" sizes="114x114" href="{{ '/favicon.ico' | relative_url }}">
@@ -12,9 +15,8 @@
     <link rel="icon" sizes="128x128" href="{{ '/favicon.ico' | relative_url }}">
     <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" type="image/x-icon">
     <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
-    {% include featuredimage.html %}
-    {% feed_meta %}
-    {% seo title=false %}
+    {% include featured-image.html %}
+    {% include seo.html %}
   </head>
   <body>
     <div id="pageWrapper" class="{{ page.title | slugify }}">

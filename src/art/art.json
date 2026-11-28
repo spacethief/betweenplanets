@@ -1,0 +1,5 @@
+{
+  "layout": "art-single",
+  "permalink": "/art/{{ page.inputPath | split: '/' | last | remove: '.md' }}/",
+  "seoType": "article"
+}

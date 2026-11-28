@@ -1,0 +1,5 @@
+{
+  "layout": "story",
+  "permalink": "/stories/{{ page.inputPath | split: '/' | last | remove: '.md' }}/",
+  "seoType": "article"
+}

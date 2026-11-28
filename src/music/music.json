@@ -1,0 +1,5 @@
+{
+  "layout": "default",
+  "permalink": "/music/{{ page.inputPath | split: '/' | last | remove: '.md' }}/",
+  "seoType": "article"
+}
