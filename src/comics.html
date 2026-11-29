@@ -2,14 +2,14 @@
 title: comics
 layout: gallery
 ---
-{% assign comics = site.comics | sort:"date" %}
+{% assign comics = collections.comics | sort:"date" %}
 
 {% for comics in comics %}
-    <a href="{{ comics.url | relative_url }}">
+    <a href="{{ comics.url | url }}">
         <picture>
-            <source srcset="{{ site.media }}{{ comics.book | slugify }}/{{comics.image}}-thumb.webp" type="image/webp">
-            <source srcset="{{ site.media }}{{ comics.book | slugify }}/{{comics.image}}-thumb.jpg" type="image/jpeg">
-            <img src="{{ site.media }}{{ comics.book | slugify }}/{{comics.image}}-thumb.jpg" alt="{{comics.alt}}" title="{{comics.title}}">
+            <source srcset="{{ site.media }}{{ comics.data.book | slugify }}/{{comics.data.image}}-thumb.webp" type="image/webp">
+            <source srcset="{{ site.media }}{{ comics.data.book | slugify }}/{{comics.data.image}}-thumb.jpg" type="image/jpeg">
+            <img src="{{ site.media }}{{ comics.data.book | slugify }}/{{comics.data.image}}-thumb.jpg" alt="{{comics.data.alt}}" title="{{comics.data.title}}">
         </picture>
     </a>
 {% endfor %}

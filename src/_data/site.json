@@ -1,5 +1,8 @@
 {
   "title": "...between planets",
   "description": "dragons, ghosts, and magic in a saga spanning worlds and generations",
-  "url": "https://www.betweenplanets.com"
+  "url": "https://www.betweenplanets.com",
+  "assets": "/assets/images/",
+  "media": "/assets/media/images/",
+  "linkopener": "target=\"_blank\" rel=\"noopener noreferrer\""
 }

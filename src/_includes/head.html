@@ -7,22 +7,22 @@
     <meta charset="utf-8">
     <meta name="description" content="{{ description | escape }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="apple-touch-icon-precomposed" sizes="57x57" href="{{ '/favicon.ico' | relative_url }}">
-    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="{{ '/favicon.ico' | relative_url }}">
-    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="{{ '/favicon.ico' | relative_url }}">
-    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="{{ '/favicon.ico' | relative_url }}">
-    <link rel="icon" type="image/vnd.microsoft.icon"  sizes="32x32 48x48" href="{{ '/favicon.ico' | relative_url }}">
-    <link rel="icon" sizes="128x128" href="{{ '/favicon.ico' | relative_url }}">
-    <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" type="image/x-icon">
-    <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
-    {% include featured-image.html %}
+    <link rel="apple-touch-icon-precomposed" sizes="57x57" href="{{ '/favicon.ico' | url }}">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="{{ '/favicon.ico' | url }}">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="{{ '/favicon.ico' | url }}">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="{{ '/favicon.ico' | url }}">
+    <link rel="icon" type="image/vnd.microsoft.icon"  sizes="32x32 48x48" href="{{ '/favicon.ico' | url }}">
+    <link rel="icon" sizes="128x128" href="{{ '/favicon.ico' | url }}">
+    <link rel="icon" href="{{ '/favicon.ico' | url }}" type="image/x-icon">
+    <link rel="stylesheet" href="{{ '/assets/css/styles.css' | url }}">
+    {% include featuredimage.html %}
     {% include seo.html %}
   </head>
   <body>
     <div id="pageWrapper" class="{{ page.title | slugify }}">
     <div id="page">
       <div id="sitehead">
-        <h1 class="site-title"><a href="{{ "/" | relative_url }}">between planets</a></h1>
+        <h1 class="site-title"><a href="{{ "/" | url }}">between planets</a></h1>
         {% include navigation.html %}
       </div>
       <div id="content" class="{% unless page.collection == 'comics' %}{{ page.title | slugify }}{% endunless %}

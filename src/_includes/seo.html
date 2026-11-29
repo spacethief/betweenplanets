@@ -1,3 +1,4 @@
+{% assign pageTitle = page.title | default: site.title %}
 {% assign canonical = site.url | append: page.url %}
 <link rel="canonical" href="{{ canonical | escape }}">
 <meta property="og:title" content="{{ pageTitle | escape }}">

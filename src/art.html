@@ -2,16 +2,16 @@
 title: art gallery
 layout: gallery
 ---
-{% assign arts = site.art | concat: site.animation | sort:"date" | reverse %}
+{% assign arts = collections.art | concat: collections.animation | sort:"fileSlug" | reverse | sort:"date" | reverse %}
 
 {% for art in arts %}
-<a href="{{ art.url | relative_url }}">
+<a href="{{ art.url | url }}">
     <picture>
-        <source media="(max-width: 49em)" srcset="{{ site.media }}{{ art.image }}-thumb.webp" type="image/webp">
-        <source media="(max-width: 49em)" srcset="{{ site.media }}{{ art.image }}-thumb.jpg" type="image/jpeg">
-        <source media="(min-width: 50em)" srcset="{{ site.media }}{{ art.image }}-thumb-sm.webp" type="image/webp">
-        <source media="(min-width: 50em)" srcset="{{ site.media }}{{ art.image }}-thumb-sm.jpg" type="image/jpeg">
-        <img src="{{ site.media }}{{ art.image }}-thumb-sm.jpg" alt="{{art.alt}}" title="{{art.title}}" loading="lazy">
+        <source media="(max-width: 49em)" srcset="{{ site.media }}{{ art.data.image }}-thumb.webp" type="image/webp">
+        <source media="(max-width: 49em)" srcset="{{ site.media }}{{ art.data.image }}-thumb.jpg" type="image/jpeg">
+        <source media="(min-width: 50em)" srcset="{{ site.media }}{{ art.data.image }}-thumb-sm.webp" type="image/webp">
+        <source media="(min-width: 50em)" srcset="{{ site.media }}{{ art.data.image }}-thumb-sm.jpg" type="image/jpeg">
+        <img src="{{ site.media }}{{ art.data.image }}-thumb-sm.jpg" alt="{{art.data.alt}}" title="{{art.data.title}}" loading="lazy">
   </picture>
 </a>
 {% endfor %}
