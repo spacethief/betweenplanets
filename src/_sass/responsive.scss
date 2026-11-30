@@ -1,7 +1,4 @@
-/* Media Queries */
-$screen-tablet: 50em;
-$screen-medium: 80em;
-$screen-large: 110em;
+@use "variables" as *;
 
 @media screen and (min-width:$screen-tablet) {
     #page {
