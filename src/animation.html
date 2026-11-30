@@ -1,0 +1,23 @@
+---
+title: theater
+layout: gallery
+---
+{% assign theater = collections.animation | sort:"date" | reverse %}
+
+{% for animation in theater %}
+<a href="{{ animation.url | url }}">
+    <picture>
+      <source
+        type="image/webp"
+        srcset="{{ site.media }}{{ animation.data.image }}-thumb.webp 154w,
+        {{ site.media }}{{ animation.data.image }}-thumb-sm.webp 320w"
+      >
+      <source
+        type="image/jpeg"
+        srcset="{{ site.media }}{{ animation.data.image }}-thumb.jpg 154w,
+        {{ site.media }}{{ animation.data.image }}-thumb-sm.jpg"
+      >
+      <img src="{{ site.media }}{{ animation.data.image }}-thumb-sm.jpg" alt="{{animation.data.title}}" title="{{animation.data.title}}" loading="lazy">
+  </picture>
+</a>
+{% endfor %}

@@ -1,0 +1,23 @@
+<div id="breadcrumbs">
+  <a href="/">Home</a>
+    {% assign url_path = page.url | remove: '/index.html' %}
+    {% assign last_char = url_path | slice: -1, 1 %}
+    {% if last_char == '/' %}
+      {% assign trimmed_size = url_path.size | minus: 1 %}
+      {% assign url_path = url_path | slice: 0, trimmed_size %}
+    {% endif %}
+
+    {% assign crumbs = url_path | split: '/' %}
+    {% assign crumb_path = '' %}
+    {% for crumb in crumbs offset: 1 %}
+      {% if crumb != '' %}
+        {% assign crumb_path = crumb_path | append: '/' | append: crumb %}
+        {% if forloop.last %}
+          / {{ title }}
+        {% else %}
+          / <a href="{{ crumb_path | append: '/' | replace: 'without-plugin/', 'without-plugins/' }}">{{ crumb | replace: '-', ' ' | remove: '.html' | capitalize }}</a>
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+</div>
+

@@ -1,0 +1,5 @@
+{
+  "layout": "theater",
+  "permalink": "/animation/{{ page.inputPath | split: '/' | last | remove: '.md' }}/",
+  "seoType": "article"
+}

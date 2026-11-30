@@ -1,0 +1,5 @@
+{
+  "layout": "comic_full",
+  "permalink": "/comics/{{ page.inputPath | split: '/' | last | remove: '.md' }}/",
+  "seoType": "article"
+}

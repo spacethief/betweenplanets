@@ -1,0 +1,313 @@
+@import "resets";
+
+/* Fonts */
+$main-title: 'Architects Daughter', sans-serif;
+$post-title: 'Philosopher', sans-serif;
+$main: 'Open Sans', sans-serif;
+
+/* Colors */
+$primary-bg: #0D1020;
+$hi-bg: #020516;
+$secondary-bg: #080808;
+$primary-color: #A5929A;
+$hi-color: #F71D93;
+$secondary-color: #3584A2;
+$dimmed: #686868;
+$black: #000000;
+
+/* Assets Directory */
+$assets: "/assets/images/";
+
+/* Transitions */
+$easy: .3s ease-in-out;
+
+// Global Styles
+a {
+    color: $hi-color;
+}
+
+ul {
+    list-style-type: none;
+    margin-block-start: .2em;
+    margin-block-end: .2em;
+    padding-inline-start: 0;
+}
+
+body {
+    background-color: $primary-bg;
+    color: $primary-color;
+    font-size: 16px;
+    font-family: $main;
+    font-weight: 300;
+}
+
+#pageWrapper {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    &.where-stardust-falls {
+        background-size: 0 0;
+        position: fixed;
+        background-size: cover;
+        background-attachment: scroll;
+        max-height: 100%;
+        background-position: 50% 15%;
+        background-repeat: no-repeat no-repeat;
+        background-image: url("#{$assets}space-dragon.jpg");
+        #page{
+            height: auto;
+        }
+        #content {
+            height: 50px;
+            display: flex;
+        }
+    }
+}
+
+#page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+}
+#sitehead {
+    grid-area: head;
+    font-family: $main-title;
+    color: $hi-color;
+    background-color: $hi-bg;
+    // background-image: url('#{$assets}starfieldb-700.jpg');
+    .site-title {
+        text-align: center;
+        font-size: 1.9em;
+        font-weight: 300;
+        background-image: url('#{$assets}sobp-triskelion-logo-still.png');
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: 70%;
+        min-height: 50px;
+        text-shadow: 1px 1px $black, -10px -10px 6px rgba($black,0.4);
+        padding: .2em 0;
+    }
+    .site-title:hover {
+        background-image: url('#{$assets}sobp-triskelion-logo-spin.png');
+    }
+    nav {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(76px,1fr));
+        text-align: center;
+        padding: 0 .3em;
+        gap: .1em;
+        font-size: 1.1em;
+        span {
+            a {
+                display: block;
+                padding: .2em 0;
+                background-color: rgba($hi-bg, .6);
+                border: 1px solid rgba($secondary-color, .3);
+                transition: background-color $easy, border-color $easy;
+            }
+            a:hover {
+                background-color: rgba($hi-bg, .9);
+                border-color: rgba($secondary-color, .5);
+            }
+        }
+    }
+}
+
+#content {
+    flex: 1 0 auto;
+    margin: 0;
+    padding: 2%;
+    max-width: 100%;
+    grid-area: content;
+    h1, h2 {
+        font-family: $post-title;
+        color: $hi-color;
+        font-size: 1.5em;
+        margin-bottom: .3em;
+        padding-left: 1%;
+    }
+    .soundcloud {
+        position: relative;
+        bottom: 0;
+        width: 95%;
+        margin: 0 auto;
+        align-self: flex-end;
+    }
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill,minmax(110px,1fr));
+        grid-gap: .5em;
+        img {
+            width: 100%;
+        }
+    }
+    &.bandcamp iframe {
+        width: 100%;
+        max-width: 700px;
+        height: 1036px;
+    }
+    &.art, &.comic-single {
+        p {
+            margin: 0;
+            text-align: center;
+        }
+    }
+    &.comic-cover {
+        p {
+            margin: 0;
+            &:last-of-type {
+                margin-bottom: 1em;
+            }
+        }
+    }
+    &.comic-mobile {
+        p {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+    }
+    &.youtube {
+        width: 95%;
+    }
+    &.portrait iframe {
+        width: 100%;
+        height: 90vh;
+    }
+    &.comic {
+        background-color: $black;
+    }
+    &.sort-of {
+        .contentInner {
+            > p:last-of-type {
+                text-align: right;
+                margin: 0;
+            }
+        }
+    }
+    .book-description {
+        strong {
+            font-style: initial;
+            text-transform: uppercase;
+            font-size: .9em;
+            font-weight: 300;
+        }
+        p:first-of-type:first-letter {
+            font-size: 1.3em;
+        }
+    }
+}
+p.buy {
+    margin: 1em 0;
+    a {
+        color: $secondary-color;
+        border-bottom: 1px solid $hi-color;
+        margin-right: 1em;
+    }
+    a:last-of-type {
+        margin-right: 0;
+    }
+
+}
+
+.postnav, .book-description ul {
+    display: grid;
+    grid-template-columns: repeat(2,50%);
+    max-width: 95%;
+    margin: 1em auto;
+    grid-gap: .3em;
+    text-align: center;
+    font-size: .9em;
+    font-family: $main-title;
+    a {
+        background-color: $hi-bg;
+        display: block;
+        padding: .3em;
+        border: 1px solid $secondary-color;
+        color: $hi-color;
+    }
+}
+
+
+#sitefoot {
+    grid-area: foot;
+    height: 50px;
+    flex-shrink: 0;
+    text-align: center;
+    width: 100%;
+    background-color: $hi-bg;
+    // background-image: url('#{$assets}starfieldb-700.jpg');
+    padding: 0;
+    p {
+        margin: 0;
+    }
+    #socialnav {
+        margin: .3em 0;
+        .social {
+            width: 30px;
+            height: 31px;
+            margin: .3em .5em;
+            display: inline-block;
+            background-size: contain;
+            background-repeat: no-repeat;
+            img {
+                width: 30px;
+                height: 30px;
+            }
+        }
+    }
+}
+.where-stardust-falls {
+    #sitehead, #sitefoot, #content p {
+        background-color: transparent;
+        background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.88));
+    }
+}
+
+.patreon {
+    background-image: url('#{$assets}patreon.svg');
+    &:hover {
+        background-image: url('#{$assets}patreon-swap.svg');
+    }
+}
+.instagram {
+    background-image: url('#{$assets}instagram.svg');
+    background-position-y: 1px;
+    &:hover {
+        background-image: url('#{$assets}instagram-swap.svg');
+    }
+}
+.artstation {
+    background-image: url('#{$assets}artstation.svg');
+    background-position-y: 2px;
+    &:hover {
+        background-image: url('#{$assets}artstation-swap.svg');
+    }
+}
+
+body > div:last-of-type {
+    display: none;
+}
+
+#content.stories .gallery {
+    text-align: center;
+    grid-gap: 15px;
+    h3, span {
+        font-family: $post-title;
+        color: #fff;
+        align-self: center;
+    }
+    a {
+        display: grid;
+        align-items: end;
+        grid-template-rows: auto 30px 20px;
+    }
+}
+
+.footnotes {
+    font-size: .9em;
+}
+
+@import "responsive";

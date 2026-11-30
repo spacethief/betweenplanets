@@ -1,0 +1,28 @@
+{% include head.html %}
+
+{{ content }}
+{% assign media = site.storiesmedia %}
+
+{% if page.image %}
+    <picture>
+        <source srcset="{{ media }}{{ page.book | slugify }}/{{page.image}}.webp" type="image/webp">
+        <source srcset="{{ media }}{{ page.book | slugify }}/{{page.image}}.jpg" type="image/jpeg">
+        <img src="{{ media }}{{ page.book | slugify }}/{{page.image}}.jpg" alt="{{page.alt}}" title="{{page.title}}" loading="lazy">
+  </picture>
+{% endif %}
+
+<nav class="postnav">
+{% assign thisbook = page.book %}
+{% assign fullbook = collections.fullcomics | where:"data.book", thisbook %}
+{% for comics in fullbook limit:1 %}
+<a href="{{ comics.url | url }}">Full Page Layout</a>
+{% endfor %}
+
+{% assign mobook = collections.mobilecomics %}
+{% for comics in mobook limit:1 %}
+<a href="{{ comics.url | url }}">Mobile Layout</a>
+{% endfor %}
+</nav>
+
+
+{% include foot.html %}
